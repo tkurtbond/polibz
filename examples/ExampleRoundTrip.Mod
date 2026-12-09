@@ -27,6 +27,6 @@ BEGIN
     Out.String("error: "); Out.String(err.message); Out.Ln
   END;
 
-  Out.String("Adler-32: "); Out.Hex(Zlib.Adler32(Zlib.InitialAdler32, text, 0, n), 8); Out.Ln;
-  Out.String("CRC-32: "); Out.Hex(Zlib.Crc32(Zlib.InitialCrc32, text, 0, n), 8); Out.Ln
+  Out.String("Adler-32:"); Out.Hex(Zlib.Adler32(Zlib.InitialAdler32, text, 0, n)); Out.Ln;
+  Out.String("CRC-32:"); Out.Hex(Zlib.Crc32(Zlib.InitialCrc32, text, 0, n)); Out.Ln
 END ExampleRoundTrip.
