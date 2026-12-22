@@ -1,5 +1,7 @@
 # polibz - an Oberon binding to zlib for poc
 
+This software is developed with the aid of AI.
+
 polibz lets Oberon-2 programs compiled with poc, the Peaseblossom
 Oberon Compiler, compress and decompress data with zlib: deflate
 streams in the zlib (RFC 1950), gzip (RFC 1952) and raw (RFC 1951)
