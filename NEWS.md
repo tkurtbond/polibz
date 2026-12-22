@@ -2,7 +2,7 @@
 
 What changed in each release, newest first.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-22)
 
 The first release. polibz lets Oberon-2 programs built with poc, the
 Peaseblossom Oberon Compiler, compress and decompress data with zlib,
