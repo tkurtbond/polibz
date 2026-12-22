@@ -25,7 +25,7 @@ VARIANTS := $(MODELS) $(addsuffix -g,$(MODELS))
 VALGRIND ?= valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=99 --suppressions=poc-gc.supp
 
 # zlib's header and library. Every host has them where the compiler looks
-# (atla: zlib-ng-compat-devel; the BSDs: the base system), and OpenBSD's
+# (Fedora: zlib-ng-compat-devel; the BSDs: the base system), and OpenBSD's
 # base zlib has no pkg-config file, so no pkg-config. Set these for a zlib
 # elsewhere: ZLIB_CFLAGS=-I/opt/zlib/include ZLIB_LIBS="-L/opt/zlib/lib -lz".
 ZLIB_CFLAGS ?=
@@ -166,3 +166,12 @@ uninstall:
 
 clean:
 	rm -rf $(BUILD)
+
+# Releases (AGENTS.md, "Making a release"). NEWS.md has a section for each
+# VERSION.
+VERSION := 0.1.0
+DIST_BASE := polibz
+DIST_BUILD := build
+DIST_TEST = $(MAKE) --no-print-directory test
+DIST_INSTALL := yes
+include dist.mk

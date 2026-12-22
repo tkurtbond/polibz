@@ -20,7 +20,7 @@ bound: `deflateParams`, `deflateTune`, `deflatePrime`,
 (`deflateSetHeader`, `inflateGetHeader`), and checksum combining.
 Each can be added when something needs it.
 
-**zlib's standard API, not zlib-ng's own.** atla has zlib-ng with
+**zlib's standard API, not zlib-ng's own.** Fedora has zlib-ng with
 its compatible library, and FreeBSD, NetBSD and OpenBSD have zlib in
 their base systems. OpenBSD has no zlib-ng package. The standard API
 is on every host.
@@ -81,7 +81,7 @@ write again after `SetDictionary`.
 
 ## State
 
-**Done (atla, 2026-11-23; poc 0.15.0, zlib-ng-compat 2.3.3):**
+**Done (Fedora, 2026-11-23; poc 0.15.0, zlib-ng-compat 2.3.3):**
 
 - `ZlibThin` and `Zlib`.
 - 6 test programs with 105 checks, 9 halt tests and the example: all
@@ -91,14 +91,13 @@ write again after `SetDictionary`.
   their finalizers free them.
 
 **BSD hosts (2026-11-23, poc 0.15.0, HEAD 3966add):** `gmake test`
-passes on alerik (FreeBSD 15.1 amd64), rackhir (FreeBSD 15.1 arm64),
-artos (NetBSD 11.0 amd64), yishana (NetBSD 11.0 i386), jherek (OpenBSD
-7.9 amd64) and cymoril (OpenBSD 7.9 i386), each against its base
+passes on FreeBSD 15.1 amd64 and arm64, NetBSD 11.0 amd64 and i386,
+and OpenBSD 7.9 amd64 and i386, each against its base
 system's zlib: 115 ok lines, no FAIL, exit 0. On the i386 hosts
 `uLong` has 32 bits.
 
 **Installed (2026-11-23, from 3966add):** `make install` into
-`~/.local/lib/poc` (OC and OC-g) on atla and the six hosts. On atla
+`~/.local/lib/poc` (OC and OC-g) on Fedora and the six hosts. On Fedora
 the example, built against the installed copy, prints its expected
 output. Install again after upgrading poc, which refuses a library
 another poc built.
@@ -106,3 +105,10 @@ another poc built.
 **Not tested:** code 68 (`AssertZlib`) has no halt test. Only
 exhausted memory, a mismatched library or a bug in the binding can
 trigger it.
+
+## The first release
+
+The user's choices (2026-12-22, `#1b #2a #3a #4a`): a first release,
+0.1.0, before those of the programs that use it, with a signed source
+archive, `NEWS.md` and a signed tag (AGENTS.md, "Making a release"), and
+with no person's paths or host names in the tracked files.
